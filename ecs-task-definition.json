@@ -1,0 +1,66 @@
+{
+  "family": "django-api-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "containerDefinitions": [
+    {
+      "name": "django-api",
+      "image": "YOUR_DOCKER_USERNAME/django-api:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "DB_ENGINE",
+          "value": "django.db.backends.postgresql"
+        },
+        {
+          "name": "DB_NAME",
+          "value": "your_db_name"
+        },
+        {
+          "name": "DB_USER",
+          "value": "your_db_user"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "value": "your_db_password"
+        },
+        {
+          "name": "DB_HOST",
+          "value": "your-db-instance.rds.amazonaws.com"
+        },
+        {
+          "name": "DB_PORT",
+          "value": "5432"
+        },
+        {
+          "name": "SECRET_KEY",
+          "value": "your-secret-key"
+        },
+        {
+          "name": "DEBUG",
+          "value": "False"
+        },
+        {
+          "name": "ALLOWED_HOSTS",
+          "value": "your-domain.com,www.your-domain.com"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/django-api",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
